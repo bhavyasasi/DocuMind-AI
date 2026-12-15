@@ -1,10 +1,20 @@
 
+import os
+import streamlit as st
 from google import genai
 from dotenv import load_dotenv
 
+# Load API key from local .env file
 load_dotenv()
 
-client = genai.Client()
+api_key = os.getenv("GEMINI_API_KEY")
+
+# If API key is not found locally, get it from Streamlit Cloud Secrets
+if not api_key:
+    api_key = st.secrets["GEMINI_API_KEY"]
+
+# Create Gemini client
+client = genai.Client(api_key=api_key)
 
 
 def generate_answer(question, relevant_chunks):
